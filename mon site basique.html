@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AideWeb & Montage — Création de sites & montage vidéo/photo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta name="description" content="AideWeb — J'aide les personnes à créer leur site web et monter leurs photos & vidéos. Templates, montage, formation et accompagnement sur mesure.">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent1:linear-gradient(135deg,#7c3aed 0%,#06b6d4 100%);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:16px;
+      --max-width:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(circle at 10% 10%, rgba(7,10,25,0.9), transparent 10%), var(--bg);color:#e6eef6}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* NAV */
+    header{backdrop-filter: blur(6px);position:sticky;top:12px;z-index:40}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:var(--accent1);display:grid;place-items:center;font-weight:800;color:white}
+    .brand h1{font-size:16px;margin:0}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    .cta{padding:10px 14px;background:var(--accent1);border-radius:10px;font-weight:600}
+    .hamburger{display:none;border:0;background:none;color:var(--muted)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center;padding:48px 0}
+    .hero-left h2{font-size:34px;margin:0 0 12px;line-height:1.03}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .hero-actions{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,#06b6d4,#7c3aed);color:#041025}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{flex:1;padding:10px;border-radius:10px;background:var(--glass)}
+    .stat h3{margin:0;font-size:20px}
+    .stat p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* SERVICES */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0}
+    .service{padding:18px;border-radius:12px;background:var(--glass-2);min-height:140px}
+    .service h4{margin:0 0 8px}
+    .service p{margin:0;color:var(--muted);font-size:14px}
+
+    /* PORTFOLIO */
+    .portfolio{margin:10px 0 40px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .tile{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg, rgba(0,0,0,0.2), transparent);min-height:140px}
+    .tile img{width:100%;height:100%;object-fit:cover;display:block}
+    .tile .overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px}
+    .tag{background:rgba(0,0,0,0.45);padding:6px 8px;border-radius:8px;font-weight:600}
+
+    /* PRICING */
+    .pricing{display:flex;gap:18px;margin:24px 0}
+    .price-card{flex:1;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .price{font-size:28px;margin:8px 0}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;margin:30px 0}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit}
+
+    footer{margin:36px 0 80px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .contact{grid-template-columns:1fr}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .nav-wrap{padding:10px}
+      nav ul{display:none}
+      .hamburger{display:block}
+      .services{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .hero-left h2{font-size:26px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo">AW</div>
+        <div>
+          <h1 style="margin:0">AideWeb & Montage</h1>
+          <div class="small muted">Sites • Montage vidéo • Retouche photo</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="cta" href="#contact">Demander un devis</a>
+        <button class="hamburger" aria-label="menu" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Je vous aide à lancer votre présence en ligne et à sublimer vos médias.</h2>
+        <p>Création de sites web modernes, responsive et optimisés + montage vidéo/photo pour réseaux sociaux, pubs et souvenirs. Pack bootstrap pour entrepreneurs, artisans, et créateurs.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Commencer</a>
+          <a class="btn btn-ghost" href="#portfolio">Voir le portfolio</a>
+        </div>
+
+        <div class="card" style="margin-top:22px;max-width:560px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small muted">Offre spéciale</div>
+              <h3 style="margin:4px 0">Site + 3 vidéos courtes</h3>
+            </div>
+            <div class="tag">-20% ce mois</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <h3>50+</h3>
+              <p>Sites créés</p>
+            </div>
+            <div class="stat">
+              <h3>300+</h3>
+              <p>Clips montés</p>
+            </div>
+            <div class="stat">
+              <h3>5+</h3>
+              <p>Templates offerts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card" style="padding:0;overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0" alt="work" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h3>Services</h3>
+      <div class="services">
+        <div class="service card">
+          <h4>Création de site Web</h4>
+          <p>Sites vitrines, boutiques simples, landing pages optimisées (SEO on-page), responsive sur mobile & desktop.</p>
+          <p class="muted small">Installation, nom de domaine, hébergement et formation incluse.</p>
+        </div>
+        <div class="service card">
+          <h4>Montage vidéo</h4>
+          <p>Montage court pour reels, shorts, pubs. Transitions, color grading, sous-titres et export optimisé réseaux sociaux.</p>
+          <p class="muted small">Prise en charge des rushes ou montage à distance.</p>
+        </div>
+        <div class="service card">
+          <h4>Retouche photo</h4>
+          <p>Rognage, correction colorimétrique, suppression d'objets, retouche portrait et préparation pour publication.</p>
+          <p class="muted small">Formats prêts pour Instagram, site web ou impression.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+      <h3>Portfolio</h3>
+      <div class="grid">
+        <div class="tile card">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0" alt="site-example">
+          <div class="overlay"><div class="tag">Site vitrine</div></div>
+        </div>
+        <div class="tile card">
+          <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0" alt="video-edit">
+          <div class="overlay"><div class="tag">Montage vidéo</div></div>
+        </div>
+        <div class="tile card">
+          <img src="https://images.unsplash.com/photo-1501876725168-00c445821c9e?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0" alt="photo-edit">
+          <div class="overlay"><div class="tag">Retouche photo</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h3>Tarifs (exemples)</h3>
+      <div class="pricing">
+        <div class="price-card card">
+          <h4>Starter</h4>
+          <div class="price">€199</div>
+          <p class="muted small">Site 1 page, responsive, 1 révision, formation 30min.</p>
+          <ul class="muted small">
+            <li>Design personnalisé</li>
+            <li>Hébergement conseillé</li>
+            <li>SEO de base</li>
+          </ul>
+        </div>
+        <div class="price-card card">
+          <h4>Pro</h4>
+          <div class="price">€499</div>
+          <p class="muted small">Site multi-pages, blog, 3 révisions, 3 vidéos courtes montées.</p>
+          <ul class="muted small">
+            <li>Support 14 jours</li>
+            <li>Optimisation images & vidéos</li>
+            <li>Formation 2h</li>
+          </ul>
+        </div>
+        <div class="price-card card">
+          <h4>Sur-mesure</h4>
+          <div class="price">Sur devis</div>
+          <p class="muted small">E-commerce, intégrations spécifiques, montage long métrage.</p>
+          <ul class="muted small">
+            <li>Accompagnement complet</li>
+            <li>Plan marketing</li>
+            <li>Maintenance possible</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="card">
+        <h3>Contactez-moi</h3>
+        <p class="muted">Dites-moi votre projet, je vous envoie un devis et une proposition de planning.</p>
+        <form onsubmit="handleSubmit(event)">
+          <input type="text" name="name" placeholder="Votre nom" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <select name="service">
+            <option>Création de site</option>
+            <option>Montage vidéo</option>
+            <option>Retouche photo</option>
+            <option>Pack complet</option>
+          </select>
+          <textarea name="message" rows="4" placeholder="Décrivez brièvement le projet..."></textarea>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+            <div class="muted small">ou écrire à <strong>contact@votresite.com</strong></div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="card">
+        <h4>Besoin d'aide pour choisir ?</h4>
+        <p class="muted small">Je propose un audit gratuit de 15 minutes pour les nouveaux clients — partager votre site actuel ou vos exemples et je vous dis ce qu'il faut améliorer.</p>
+        <div style="margin-top:12px">
+          <strong>Temps de réponse :</strong>
+          <div class="muted small">Généralement 24-48h</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div class="small muted">© <span id="year"></span> AideWeb & Montage — Tous droits réservés</div>
+    </footer>
+  </main>
+
+  <script>
+    // small interactive helpers
+    function toggleMenu(){
+      const nav = document.querySelector('nav ul');
+      if(!nav) return;
+      if(nav.style.display === 'flex') nav.style.display = 'none'; else nav.style.display = 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.background = 'rgba(2,6,23,0.6)';
+      nav.style.padding = '12px';
+      nav.style.borderRadius = '10px';
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      alert('Merci — le formulaire est simulé. Remplacez la logique pour envoyer vers votre backend ou utiliser Formspree / EmailJS.');
+      e.target.reset();
+    }
+
+    // current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
